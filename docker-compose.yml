@@ -33,7 +33,7 @@ x-healthcheck: &healthcheck
 
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: mlflow
       POSTGRES_PASSWORD: mlflow
@@ -69,7 +69,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:7.4-alpine
+    image: redis:8.12-alpine
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis-data:/data
@@ -126,7 +126,7 @@ services:
     restart: "no"
 
   prometheus:
-    image: prom/prometheus:v3.13.4
+    image: prom/prometheus:v3.17.0
     profiles: ["monitoring"]
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
@@ -135,7 +135,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:13.0.11
+    image: grafana/grafana:13.4.0
     profiles: ["monitoring"]
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
