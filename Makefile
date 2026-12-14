@@ -42,8 +42,8 @@ mlflow: ## MLflow UI on http://localhost:5050 (local SQLite store; 5000 is AirPl
 train: ## Train, register and run the promotion gate (CONFIG=configs/train_synthetic.yaml)
 	uv run python -m anomaly_service.training.train --config $(or $(CONFIG),configs/train_synthetic.yaml) --register --promote
 
-sample-csv: ## Write datasets/exemplo.csv, a sample in the "own data" CSV layout
-	uv run python -m anomaly_service.data.csv_source datasets/exemplo.csv
+sample-csv: ## Write datasets/example.csv, a sample in the "own data" CSV layout
+	uv run python -m anomaly_service.data.csv_source datasets/example.csv
 
 train-smd: ## Train on SMD machine-1-1 (downloads ~30 MB), register and promote
 	uv run python -m anomaly_service.training.train --config configs/train_smd.yaml --register --promote

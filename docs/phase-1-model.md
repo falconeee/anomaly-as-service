@@ -24,8 +24,8 @@ The model is saved as a **folder** with three files:
 | `baselines.npz` | Typical error of each variable, used to explain the anomalies |
 
 ```python
-model.save("artifacts/my_model")             # saves
-model = MSCVAE.load("artifacts/my_model")    # loads (on CPU by default)
+model.save("artifacts/my_model")  # saves
+model = MSCVAE.load("artifacts/my_model")  # loads (on CPU by default)
 ```
 
 ### Why not use `pickle`
@@ -56,9 +56,9 @@ but the neural network reads the values by **position**. With the columns in ano
 variable was read as if it were another, with no error at all:
 
 ```python
-media = pd.Series([...], index=["b", "a"])   # training order: b, a
-df = pd.DataFrame(..., columns=["a", "b"])   # data arrives in another order
-(df - media).values                          # pandas reorders to (a, b); the network expects (b, a)
+media = pd.Series([...], index=["b", "a"])  # training order: b, a
+df = pd.DataFrame(..., columns=["a", "b"])  # data arrives in another order
+(df - media).values  # pandas reorders to (a, b); the network expects (b, a)
 ```
 
 In an API that receives JSON, where key order is not guaranteed, this would happen

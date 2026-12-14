@@ -50,7 +50,7 @@ Unknown fields raise an error, which prevents a mistyped name from being silentl
 Expected format: one row per instant, one column per variable.
 
 ```
-timestamp,cpu,memoria,latencia_ms,label
+timestamp,cpu,memory,latency_ms,label
 2024-01-01T00:00:00,41.2,63.0,120.5,0
 2024-01-01T00:01:00,40.8,63.4,118.9,0
 ```
@@ -176,8 +176,8 @@ extends the shorter one with the same initial values.
    ```
 4. (Optional) Train with a sample CSV in the your-own-data format:
    ```bash
-   make sample-csv                                    # creates datasets/exemplo.csv
-   make train CONFIG=configs/train_csv_example.yaml   # model "mscvae-exemplo"
+   make sample-csv                                    # creates datasets/example.csv
+   make train CONFIG=configs/train_csv_example.yaml   # model "mscvae-example"
    ```
 5. Run this phase's tests:
    ```bash

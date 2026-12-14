@@ -2,12 +2,12 @@
 # CSV layout: one row per time step, a `timestamp` column, one numeric column per variable,
 # and (optionally) a `label` column with 1 on known anomalies (used only for evaluation).
 # Try it with a generated sample:  make sample-csv && make train CONFIG=configs/train_csv_example.yaml
-experiment: mscvae-exemplo
-registered_model: mscvae-exemplo      # the API serves it with MODEL_NAME=mscvae-exemplo
+experiment: mscvae-example
+registered_model: mscvae-example      # the API serves it with MODEL_NAME=mscvae-example
 
 data:
   source: csv
-  path: datasets/exemplo.csv
+  path: datasets/example.csv
   timestamp_column: timestamp         # null if the file has no timestamps
   label_column: label                 # null if there are no labels
   # features: [sensor_0, sensor_1]    # default: every numeric column

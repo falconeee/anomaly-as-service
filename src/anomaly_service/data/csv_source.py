@@ -102,5 +102,5 @@ def write_sample_csv(path: str | Path, n_rows: int = 4500, n_features: int = 6, 
 if __name__ == "__main__":
     import sys
 
-    target = sys.argv[1] if len(sys.argv) > 1 else "datasets/exemplo.csv"
+    target = sys.argv[1] if len(sys.argv) > 1 else "datasets/example.csv"
     print(f"wrote {write_sample_csv(target)}")

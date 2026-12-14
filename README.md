@@ -323,7 +323,7 @@ variables. To monitor a new system, you train a model on its data.
 One row per instant and one column per variable:
 
 ```
-timestamp,cpu,memoria,latencia_ms,label
+timestamp,cpu,memory,latency_ms,label
 2024-01-01T00:00:00,41.2,63.0,120.5,0
 2024-01-01T00:01:00,40.8,63.4,118.9,0
 2024-01-01T00:02:00,97.1,64.1,380.2,1
@@ -350,7 +350,7 @@ Data caveats:
 To try the process without your own data, there is an artificially generated sample CSV:
 
 ```bash
-make sample-csv     # creates datasets/exemplo.csv (6 sensors, 4,500 rows, with a label column)
+make sample-csv     # creates datasets/example.csv (6 sensors, 4,500 rows, with a label column)
 ```
 
 ### 6.2 Create the training configuration
@@ -500,6 +500,7 @@ Environment variables, set in `.env` (see [`.env.example`](.env.example)):
 | `SYNC_MAX_POINTS` | 20000 | Maximum points in `/v1/detect` |
 | `ASYNC_MAX_POINTS` | 500000 | Maximum points in `/v1/jobs` |
 | `LOG_LEVEL` | `INFO` | Log detail level |
+| `LOG_JSON` | `false` | One JSON object per log line (for log shippers) |
 | `MLFLOW_PORT` | 5050 | MLflow port on the host (5000 is used by AirPlay on macOS) |
 
 ## 10. Monitoring
@@ -532,14 +533,22 @@ src/anomaly_service/
 ├── schemas.py        request and response formats
 ├── jobs.py           queued job registry
 ├── observability.py  metrics
+├── logger.py         structured logging
 └── config.py         environment variables
 configs/              training configurations (synthetic, SMD, CSV template)
+examples/             sample request body for /v1/detect
 docker/               Dockerfiles and container entrypoint script
+docker-compose.yml    full stack (API, worker, MLflow, Postgres, Redis, monitoring)
 monitoring/           Prometheus and Grafana
 scripts/e2e.sh        end-to-end test
 tests/                unit, integration and API tests
 docs/                 detailed documentation per phase
+.github/              CI, release and Dependabot workflows
+Makefile              every development and Docker command (`make help`)
 ```
+
+Local runtime folders (`data/`, `datasets/`, `mlruns/`, `mlflow.db`) are created on demand and
+ignored by git.
 
 ## 12. Limitations and next steps
 
