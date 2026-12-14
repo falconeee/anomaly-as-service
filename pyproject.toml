@@ -3,6 +3,8 @@ name = "anomaly-service"
 version = "0.1.0"
 description = "Anomaly detection as a service: multivariate time-series anomalies with root-cause explanations (MSCVAE + FastAPI + Celery + MLflow)."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Gabriel Falcone" }]
 requires-python = ">=3.12,<3.13"
 dependencies = [

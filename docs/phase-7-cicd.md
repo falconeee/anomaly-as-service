@@ -10,7 +10,6 @@ an end-to-end test with the Docker stack, and publish the images when a version 
 | `.github/workflows/ci.yml` (`test` job) | Push to `main` and pull requests | Installs dependencies from `uv.lock`, ruff, mypy, pytest with coverage |
 | `.github/workflows/ci.yml` (`e2e` job) | After `test` | Builds the images, starts the stack, runs `scripts/e2e.sh`, shows the logs on failure |
 | `.github/workflows/release.yml` | Push of a `v*` tag (e.g. `v0.1.0`) | Publishes the images to GitHub Container Registry (GHCR) |
-| `.github/dependabot.yml` | Weekly | Opens pull requests with dependency updates |
 | `scripts/e2e.sh` | CI and `make e2e` | End-to-end test |
 
 ## Test layers

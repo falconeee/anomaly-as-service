@@ -1,4 +1,4 @@
-# Only what the image build needs: pyproject.toml, uv.lock, README.md, src/, configs/, docker/
+# Only what the image build needs: pyproject.toml, uv.lock, README.md, LICENSE, src/, configs/, docker/
 .git
 .github
 .venv

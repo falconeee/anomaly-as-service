@@ -3,6 +3,7 @@
 [![CI](https://github.com/falconeee/anomaly-as-service/actions/workflows/ci.yml/badge.svg)](https://github.com/falconeee/anomaly-as-service/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 ![uv](https://img.shields.io/badge/deps-uv-purple)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Time series anomaly detection service with **explanations**. It receives a system's
 measurements (for example, a server's CPU, memory and latency over time) and answers
@@ -543,7 +544,7 @@ monitoring/           Prometheus and Grafana
 scripts/e2e.sh        end-to-end test
 tests/                unit, integration and API tests
 docs/                 detailed documentation per phase
-.github/              CI, release and Dependabot workflows
+.github/              CI and release workflows
 Makefile              every development and Docker command (`make help`)
 ```
 
@@ -579,3 +580,7 @@ Each phase of the project has a guide with explanations and a step-by-step walkt
 | 6. Containers | [docs/phase-6-containers.md](docs/phase-6-containers.md) |
 | 7. CI/CD | [docs/phase-7-cicd.md](docs/phase-7-cicd.md) |
 | 8. Monitoring | [docs/phase-8-observability.md](docs/phase-8-observability.md) |
+
+## License
+
+[MIT](LICENSE)
